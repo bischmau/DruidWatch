@@ -1,0 +1,11 @@
+## Interface: 16001
+## Title: DruidWatch
+## Notes: Druid form and buff reminders for World of Warcraft: Forever.
+## Category: Druid
+## Category-enUS: Druid
+## IconTexture: Interface\Icons\Spell_Nature_Regeneration
+## Version: 1.4.225
+## SavedVariablesPerCharacter: DruidWatchDB
+
+DruidWatch.lua
+Options.lua

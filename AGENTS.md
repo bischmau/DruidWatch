@@ -1,15 +1,15 @@
-# HunterWatch
+# DruidWatch
 
-HunterWatch ist ein eigenständiges Jäger-Addon für World of Warcraft: Forever. Einstellungen, Chatmeldungen und Dokumentation sind auf Englisch.
+DruidWatch ist ein eigenständiges Druiden-Addon für World of Warcraft: Forever. Einstellungen, Chatmeldungen und Dokumentation sind auf Englisch.
 
-Der auslieferbare Addon-Ordner ist `HunterWatch/`. Die Projektübersicht steht in `README.md`, die Bedienungsanleitung in `HunterWatch/README.txt`.
+Der auslieferbare Addon-Ordner ist `DruidWatch/`. Die Projektübersicht steht in `README.md`, die Bedienungsanleitung in `DruidWatch/README.txt`.
 
 ## Arbeitskopie
 
-- Entwickle im separaten Git-Checkout. Behandle `D:\Games\WOW\World of Warcraft\_forever_\Interface\AddOns\HunterWatch` als schreibgeschützt.
+- Entwickle im separaten Git-Checkout. Behandle `D:\Games\WOW\World of Warcraft\_forever_\Interface\AddOns\DruidWatch` als schreibgeschützt.
 - Installiere Änderungen nur auf ausdrücklichen Auftrag. Vergleiche bei Abweichungen zuvor Arbeitskopie und Spielinstallation.
-- Verwende zur Installation ausschließlich den Repository-Unterordner `HunterWatch/`.
-- Führe bei einem beauftragten Update der Spielinstallation `.\Update-HunterWatch.ps1` aus dem Repository-Stamm aus.
+- Verwende zur Installation ausschließlich den Repository-Unterordner `DruidWatch/`.
+- Führe bei einem beauftragten Update der Spielinstallation `.\Update-DruidWatch.ps1` aus dem Repository-Stamm aus.
 
 ## Versionierung
 
@@ -21,17 +21,17 @@ Der auslieferbare Addon-Ordner ist `HunterWatch/`. Die Projektübersicht steht i
 
 ## Code und Kompatibilität
 
-- `HunterWatch/HunterWatch.lua`: Addon-Logik, Ereignisse und Erinnerungen.
-- `HunterWatch/Options.lua`: Einstellungsmenü.
-- `HunterWatch/HunterWatch.toc`: Ladereihenfolge. Stelle sicher, dass Abhängigkeiten vor dem ersten Zugriff geladen werden.
+- `DruidWatch/DruidWatch.lua`: Addon-Logik, Ereignisse und Erinnerungen.
+- `DruidWatch/Options.lua`: Einstellungsmenü.
+- `DruidWatch/DruidWatch.toc`: Ladereihenfolge. Stelle sicher, dass Abhängigkeiten vor dem ersten Zugriff geladen werden.
 - Verwende ausschließlich vom Zielclient unterstützte Lua- und WoW-APIs.
-- Berücksichtige bei Zaubern, Tracking und klickbaren Warnungen die Kampfrestriktionen. Erhalte bestehende Schutzprüfungen.
+- Berücksichtige bei Zaubern, Gestalten und Warnungen die Kampfrestriktionen. Erhalte bestehende Schutzprüfungen.
 
 ## Dokumentation und Projektwissen
 
-- Aktualisiere `HunterWatch/README.txt` bei Änderungen an Befehlen, Einstellungen oder Standardwerten.
+- Aktualisiere `DruidWatch/README.txt` bei Änderungen an Befehlen, Einstellungen oder Standardwerten.
 - Aktualisiere `README.md` bei Änderungen der Funktionsübersicht oder Installation.
-- Verwende das Open Knowledge Format (OKF) unter `knowledge/` mit `index.md` als Einstiegspunkt.
+- Verwende das Open Knowledge Format (OKF) unter `knowledge/` mit `index.md` als Einstiegspunkt. Falls der Ordner oder die Datai noch nicht existieren erstelle es selbstständig.
 - Dokumentiere relevantes, nicht unmittelbar aus dem Code ersichtliches Wissen, insbesondere Designentscheidungen, Berechnungsregeln und technische Einschränkungen.
 - Halte Wissensdateien kompakt, thematisch getrennt, redundanzfrei und aktuell.
 - Lies Wissensdateien nur bei konkretem Bedarf. Aktualisiere sie nur bei tatsächlichen Wissensänderungen.
@@ -47,12 +47,11 @@ Der auslieferbare Addon-Ordner ist `HunterWatch/`. Die Projektübersicht steht i
 ## Datenintegrität
 
 - Erhalte bestehende Nutzerdaten und Einstellungen.
-- `HunterWatchDB` wird pro Charakter gespeichert. Ergänze fehlende Werte über bestehende Defaults und migriere alte Werte bei Änderungen ihrer Bedeutung oder Struktur.
+- `DruidWatchDB` wird pro Charakter gespeichert. Ergänze fehlende Werte über bestehende Defaults und migriere alte Werte bei Änderungen ihrer Bedeutung oder Struktur.
 
 ## Prüfung
 
-- Prüfe Änderungen mit `git diff --check`.
-- Prüfe geänderte Lua-Dateien mit einem kompatiblen Lua-Parser, falls verfügbar.
+- Führe `.\Check-DruidWatch.ps1` für Versionsangaben und Lua-5.1-Syntax aus. Git-Diff wird im Git-Checkout geprüft.
 - Prüfe Laufzeitänderungen nach ausdrücklich beauftragter Testinstallation mit `/reload` im betroffenen Spielablauf.
 - Nenne ausstehende WoW-Laufzeitprüfungen.
 
@@ -64,8 +63,9 @@ Der auslieferbare Addon-Ordner ist `HunterWatch/`. Die Projektübersicht steht i
 
 ## Repository
 
-- GitHub: https://github.com/bischmau/HunterWatch
+- GitHub: https://github.com/bischmau/DruidWatch
 - Verwende den lokalen Git-Checkout als primäre Arbeitsgrundlage.
 - Greife nur bei Bedarf auf das Remote-Repository zu.
 - Pushe keine sensiblen oder privaten Daten.
 - Führe Pulls, Commits und Pushes nur auf ausdrücklichen Auftrag durch.
+- Führe bei einem beauftragten Git-Push `./Push-DruidWatch.ps1 -Message '<Commit-Nachricht>'` aus dem Repository-Stamm aus. Das Skript committet den aktuellen lokalen Stand bei Änderungen und pusht auf den konfigurierten Upstream.

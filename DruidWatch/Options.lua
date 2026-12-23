@@ -255,15 +255,24 @@ function Watch.CreateOptions()
         {heading = "Form by content"}}
     local function formRow(key, title, first)
         return {key = key, label = title, choices = function()
-            return {{0, first}, {5487, "Bear"}, {768, "Cat"}, {24858, "Moonkin"},
+            local choices = {{0, first}, {5487, "Bear"}, {768, "Cat"}, {24858, "Moonkin"},
                 {783, "Travel"}, {1066, "Aquatic"}}
+            if key == "combatForm" then table.insert(choices, 2, {-1, "No reminder"}) end
+            return choices
         end}
     end
     for _, context in ipairs(Watch.contexts) do
-        forms[#forms + 1] = formRow(context[1], context[2], "No reminder")
+        local row = formRow(context[1], context[2], "No reminder")
+        if context[1] == "capital" then
+            row.hint = "Cat Form reminders pause indoors and for four seconds after going outside or dismounting."
+        end
+        forms[#forms + 1] = row
     end
     forms[#forms + 1] = formRow("combatForm", "Combat form", "Use area setting")
     forms[#forms + 1] = setting("combatOnly", "Form reminders in combat only")
+    forms[#forms + 1] = {heading = "Situational forms"}
+    forms[#forms + 1] = setting("aquaticWhileSwimming", "Aquatic Form while swimming", nil,
+        "Overrides the area form while swimming out of combat and unmounted.")
     forms[#forms + 1] = {label = "Test alert", action = function() Watch.Test(768) end}
     local alerts = {title = "Warnings", restore = Watch.Apply,
         setting("hideMounted", "Ignore while mounted"),
